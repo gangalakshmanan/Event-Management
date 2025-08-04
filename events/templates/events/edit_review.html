@@ -1,0 +1,129 @@
+{% extends "events/base.html" %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(to right, #f78da7, #fbc2eb);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    .form-control,
+    .form-select {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+      border-color: #444;
+    }
+
+    .form-control::placeholder {
+      color: #aaa;
+    }
+
+    .form-check-input {
+      background-color: #333;
+      border-color: #555;
+    }
+
+    .bg-glass {
+      background-color: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .bg-glass {
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .btn {
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  h1 {
+    font-weight: bold;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+</style>
+
+<h1>Edit Review</h1>
+<div class="container">
+  <main>
+    <p>{{ review.event.name }}</p>
+    {% if error_message %}
+      <div class="alert alert-danger" role="alert">{{ error_message }}</div>
+    {% endif %}
+    <div class="row g-5 mt-4">
+      <div class="col-md-7 col-lg-8">
+        <form
+          class="needs-validation"
+          method="post"
+          action="{% url 'edit_review' review.pk %}?next={{ request.GET.next }}"
+        >
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="rating" class="form-label">Rating:</label>
+            <input
+              type="number"
+              class="form-control"
+              id="rating"
+              name="rating"
+              min="1"
+              max="5"
+              value="{{ review.rating }}"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="review" class="form-label">Comment:</label>
+            <textarea
+              class="form-control"
+              id="review"
+              name="review"
+              required
+            >{{ review.comment }}</textarea>
+          </div>
+          <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="my-5 pt-5 text-body-secondary text-center text-small">
+    <p class="mb-1">© 2017–2024 Company Name</p>
+    <ul class="list-inline">
+      <li class="list-inline-item"><a href="#">Privacy</a></li>
+      <li class="list-inline-item"><a href="#">Terms</a></li>
+      <li class="list-inline-item"><a href="#">Support</a></li>
+    </ul>
+  </footer>
+</div>
+{% endblock %}

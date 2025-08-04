@@ -1,0 +1,148 @@
+{% extends "events/base.html" %}
+{% block content %}
+<style>
+  body{
+      background-color:palevioletred;
+      opacity: 0.8;
+  }
+  /* DARK MODE SUPPORT */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #121212 ;
+      color: #f5f5f5;
+    }
+
+    .form-control,
+    .form-select {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+      border-color: #444;
+    }
+
+    .form-control::placeholder {
+      color: #aaa;
+    }
+
+    .form-check-input {
+      background-color: #333;
+      border-color: #555;
+    }
+
+    .bg-light,
+    .list-group-item {
+      background-color: #1e1e1e !important;
+      color: #f5f5f5 !important;
+      border-color: #444;
+    }
+
+    .btn-outline-info,
+    .btn-outline-danger {
+      color: #f5f5f5;
+      border-color: #999;
+    }
+
+    .btn-outline-info:hover,
+    .btn-outline-danger:hover {
+      background-color: #444;
+    }
+
+    .bg-glass {
+      background-color: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+  }
+
+  /* COMPONENT TRANSITIONS */
+  .fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* BUTTON STYLING */
+  .btn {
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /* HEADINGS */
+  h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    color: #0d6efd;
+  }
+
+  /* FORM & CARD */
+  .card {
+    border-radius: 1rem;
+  }
+
+  .form-check-label {
+    cursor: pointer;
+  }
+
+  .event-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+<h1>Ticket</h1>
+<h3 class="my-3">{{event.name}}</h3>
+<div class="container">
+ 
+    {% if ticket %} 
+    <div>
+        <dl>
+            <dt>name</dt>
+            <dd>{{event.venue.name}}</dd>
+            <dt>address</dt>
+            <dd>{% if event.venue.is_virtual%} Virtual {% else %} {{event.venue.address}} {%endif%}</dd>
+            <dt>address</dt>
+            <dd>{{event.venue.virtual_meeting_link}}</dd>
+        </dl>
+    </div>
+    {% endif %}
+    {% if ticket == None %} 
+     <form
+action="{% url 'buy-ticket' event.id %}"
+method="POST"
+style="display: inline"
+>
+    {% csrf_token %}
+<button
+    type="submit"
+    class="w-100 btn my-2 btn-lg btn-primary"
+>
+    Get a Spot
+</button>
+</form>
+    {% endif %}
+
+  <footer class="my-5 pt-5 text-body-secondary text-center text-small">
+    <p class="mb-1">© 2017–2024 Company Name</p>
+    <ul class="list-inline">
+      <li class="list-inline-item"><a href="#">Privacy</a></li>
+      <li class="list-inline-item"><a href="#">Terms</a></li>
+      <li class="list-inline-item"><a href="#">Support</a></li>
+    </ul>
+  </footer>
+</div>
+{% endblock %}

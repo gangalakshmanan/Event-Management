@@ -1,0 +1,68 @@
+<style>
+  /* Custom hover effects */
+  header{
+    background:linear-gradient(#447D9B,#FAF7F3);
+  }
+  .nav-link {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    background-color: #0d6efd !important;
+    color: #fff !important;
+    border-radius: 0.25rem;
+  }
+
+  .navbar-brand-title {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0d6efd;
+    transition: color 0.3s ease;
+  }
+
+  .navbar-brand-title:hover {
+    color: #084298;
+    text-decoration: none;
+  }
+
+  header {
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+</style>
+
+
+
+
+
+
+
+
+
+<header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+  <a
+    href="/"
+    class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+  >
+    <span class="fs-4">Events Management</span>
+  </a>
+
+  <ul class="nav nav-pills">
+    
+    {% if user.is_authenticated %}
+    <li class="nav-item"><a href="/" class="nav-link">Events</a></li>
+     <li class="nav-item"><a href="/dash" class="nav-link">Dashboard</a></li>
+    <li class="nav-item"><a href="/profile" class="nav-link">Profile</a></li>
+    <li class="nav-item"><a href="/logout" class="nav-link">Logout</a></li>
+    {% else %}
+    <li class="nav-item">
+      <a href="/" class="nav-link">Home</a>
+    </li>
+    <li class="nav-item"><a href="/" class="nav-link">Events</a></li>
+    <li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
+    <li class="nav-item"><a href="/register" class="nav-link">Register</a></li>
+    <li class="nav-item"><a href="/admin/" class="nav-link">Admin</a></li>
+{% endif %}
+    
+  </ul>
+</header>

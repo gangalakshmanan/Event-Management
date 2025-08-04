@@ -1,0 +1,147 @@
+{% extends "events/base.html" %}
+{% block content %}
+
+<h1 class="text-3xl font-bold underline">Login</h1>
+<main class="mt-5 form-signin w-100 m-auto">
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+    <p class="text-danger">{{ message }}</p>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <style>
+    body{
+        background-color:palevioletred;
+        opacity: 0.8;
+    }
+    /* DARK MODE SUPPORT */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #121212 ;
+        color: #f5f5f5;
+      }
+  
+      .form-control,
+      .form-select {
+        background-color: #1e1e1e;
+        color: #f5f5f5;
+        border-color: #444;
+      }
+  
+      .form-control::placeholder {
+        color: #aaa;
+      }
+  
+      .form-check-input {
+        background-color: #333;
+        border-color: #555;
+      }
+  
+      .bg-light,
+      .list-group-item {
+        background-color: #1e1e1e !important;
+        color: #f5f5f5 !important;
+        border-color: #444;
+      }
+  
+      .btn-outline-info,
+      .btn-outline-danger {
+        color: #f5f5f5;
+        border-color: #999;
+      }
+  
+      .btn-outline-info:hover,
+      .btn-outline-danger:hover {
+        background-color: #444;
+      }
+  
+      .bg-glass {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(6px);
+      }
+    }
+  
+    /* COMPONENT TRANSITIONS */
+    .fade-in {
+      animation: fadeIn 0.6s ease-in-out;
+    }
+  
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    /* BUTTON STYLING */
+    .btn {
+      transition: all 0.3s ease;
+    }
+  
+    .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  
+    /* HEADINGS */
+    h1, h2, h3, h4, h5 {
+      font-weight: 700;
+      color: #0d6efd;
+    }
+  
+    /* FORM & CARD */
+    .card {
+      border-radius: 1rem;
+    }
+  
+    .form-check-label {
+      cursor: pointer;
+    }
+  
+    .event-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+  
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <div class="mt-2 form-floating">
+      <input
+        type="usrname"
+        class="form-control"
+        id="username"
+        name="username"
+        placeholder="name@example.com"
+      />
+      <label for="username">Username</label>
+    </div>
+    <div class="mt-2 form-floating">
+      <input
+        type="password"
+        class="form-control"
+        name="password"
+        id="password"
+        placeholder="Password"
+      />
+      <label for="password">Password</label>
+    </div>
+
+    <button class="mt-2 btn btn-primary w-100 py-2" type="submit">
+      Sign in
+    </button>
+    <p class="mt-5 mb-3 text-body-secondary">© 2017–2024</p>
+  </form>
+</main>
+{% endblock %}
